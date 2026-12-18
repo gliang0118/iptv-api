@@ -90,7 +90,8 @@ jobs:
       - name: Generate playlist results
         id: generate
         env:
-          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          #PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_BASE_URL: https://iptv.168525.xyz
         run: |
           pages_base_url="${PAGES_BASE_URL%/}"
           echo "pages_base_url=$pages_base_url" >> "$GITHUB_OUTPUT"
