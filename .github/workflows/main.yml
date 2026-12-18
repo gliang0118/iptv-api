@@ -297,4 +297,12 @@ jobs:
           repository: ${{ github.repository }}
           retain_days: 0
           keep_minimum_runs: 1
-          delete_workflow_pattern: main.yml 
+          delete_workflow_pattern: main.yml
+      #清除cloudflare缓存
+      - name: Purge Cloudflare Cache
+        run: |
+         curl -X POST "https://cloudflare.com{{ secrets.CF_ZONE_ID }}/purge_cache" \
+            -H "Authorization: Bearer ${{ secrets.CF_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'
+
