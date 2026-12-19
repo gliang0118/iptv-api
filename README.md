@@ -1,10 +1,5 @@
 fork from <a href="https://github.com/Guovin/iptv-api">https://github.com/Guovin/iptv-api</a>
 
-> 原Readme用不到了，删除了
-
-
-## 捐赠，请Guovin大佬喝咖啡，不是我哈
-
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/govin)
 
 | 支付宝                                  | 微信                                      |
