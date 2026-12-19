@@ -90,8 +90,7 @@ jobs:
       - name: Generate playlist results
         id: generate
         env:
-          #PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
-          PAGES_BASE_URL: https://iptv.168525.xyz
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           pages_base_url="${PAGES_BASE_URL%/}"
           echo "pages_base_url=$pages_base_url" >> "$GITHUB_OUTPUT"
@@ -298,11 +297,4 @@ jobs:
           retain_days: 0
           keep_minimum_runs: 1
           delete_workflow_pattern: main.yml
-      #清除cloudflare缓存
-      - name: Purge Cloudflare Cache
-        run: |
-          curl -X POST "https://api.cloudflare.com/client/v4/zones/${{ secrets.CF_ZONE_ID }}/purge_cache/" \
-               -H "Authorization: Bearer ${{ secrets.CF_API_TOKEN }}" \
-               -H "Content-Type: application/json" \
-               --data '{"purge_everything":true}'
 
